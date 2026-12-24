@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172033">
+<title>My apps</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#172033;color:#eef2fa;font:16px/1.45 system-ui,sans-serif;padding:32px 16px}
+main{max-width:720px;margin:0 auto}
+h1{margin:0 0 4px;font-size:30px}
+p{margin:0;color:#a9b4cc}
+ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.app{display:flex;gap:14px;align-items:center;height:100%;padding:18px;border-radius:16px;background:#222d46;border:1px solid #34425f;color:inherit;text-decoration:none}
+a.app:hover,a.app:focus-visible{border-color:#ffb547}
+.icon{font-size:30px;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:12px;background:#172033}
+h2{margin:0;font-size:18px}
+.soon{opacity:.6}
+.tag{font-size:12px;color:#ffb547}
+</style>
+</head>
+<body>
+<main>
+<h1>My apps</h1>
+<p>Maps, 3D and other projects.</p>
+<ul id="list"></ul>
+</main>
+<script>
+// YOUR APPS: one line each. Put the link in url. An empty url shows "Coming soon".
+const apps = [
+  {icon:'🗺️', name:'3D maps',        text:'Streets in Norway in 3D, with GPS and winter mode.', url:'https://marcus1987-fl.github.io/3d-maps/'},
+  {icon:'📷', name:'Photogrammetry', text:'3D models made from photos.',                        url:''},
+];
+
+for (const a of apps) {
+  const li = document.createElement('li'), box = document.createElement(a.url ? 'a' : 'div');
+  box.className = a.url ? 'app' : 'app soon';
+  if (a.url) box.href = a.url;
+  box.innerHTML = '<span class="icon" aria-hidden="true"></span><div><h2></h2><p></p></div>';
+  box.querySelector('.icon').textContent = a.icon;
+  box.querySelector('h2').textContent = a.name;
+  box.querySelector('p').textContent = a.text;
+  if (!a.url) box.lastChild.insertAdjacentHTML('beforeend', '<span class="tag">Coming soon</span>');
+  li.append(box);
+  document.getElementById('list').append(li);
+}
+</script>
+</body>
+</html>
